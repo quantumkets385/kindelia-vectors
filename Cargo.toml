@@ -1,0 +1,8 @@
+[package]
+name = "kindelia-vectors"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Deterministic test vectors and zero-dependency verifier for Kindelia SPEC.md"
+
+[dependencies]
