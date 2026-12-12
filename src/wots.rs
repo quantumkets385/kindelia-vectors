@@ -1,7 +1,6 @@
 use crate::sha3::{sha3_256, Hash};
 
 pub const SIGN_SUM: u32 = 4080;
-pub const ZERO_HASH: Hash = [0u8; 32];
 
 pub fn digest_sum(dig: &Hash) -> u32 {
     dig.iter().map(|&b| b as u32).sum()
@@ -49,11 +48,8 @@ pub fn sign_make(sk: &Hash, dig: &Hash) -> [u8; 1024] {
     sig
 }
 
-// returns zero hash when digest bytes do not sum to 4080 (matches 537ff53)
+// raw wots open (clang/sign.c sign_open, bend/sign.bend Sign.open)
 pub fn sign_open(sig: &[u8; 1024], dig: &Hash) -> Hash {
-    if digest_sum(dig) != SIGN_SUM {
-        return ZERO_HASH;
-    }
     let mut tops = [0u8; 1024];
     for i in 0..32 {
         let mut link = [0u8; 32];
@@ -62,4 +58,12 @@ pub fn sign_open(sig: &[u8; 1024], dig: &Hash) -> Hash {
         tops[32 * i..32 * (i + 1)].copy_from_slice(&top);
     }
     sha3_256(&tops)
+}
+
+// guarded tx open: rejects digests whose byte sum != 4080 (clang/tx.c tx_open, bend/tx.bend Tx.open)
+pub fn tx_open(sig: &[u8; 1024], dig: &Hash) -> Option<Hash> {
+    if digest_sum(dig) != SIGN_SUM {
+        return None;
+    }
+    Some(sign_open(sig, dig))
 }

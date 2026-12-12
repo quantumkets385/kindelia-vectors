@@ -1,5 +1,5 @@
 {
-  "spec_target": "kindelia/Kindelia@8ce22e7",
+  "spec_target": "kindelia/Kindelia@da39497",
   "sha3_256": {
     "pattern": "(i * 37 + 13) & 0xff",
     "cases": [
@@ -92,12 +92,12 @@
       {
         "digest": "feffffffffffffffffffffffffffffff00000000000000000000000000000000",
         "digest_sum": 4079,
-        "opened_key": "0000000000000000000000000000000000000000000000000000000000000000"
+        "tx_open_valid": false
       },
       {
         "digest": "ffffffffffffffffffffffffffffffff01000000000000000000000000000000",
         "digest_sum": 4081,
-        "opened_key": "0000000000000000000000000000000000000000000000000000000000000000"
+        "tx_open_valid": false
       }
     ]
   },
@@ -122,7 +122,8 @@
         "start": 1700000000,
         "level": 32,
         "digest": "0ebbc5a9e4235f6f79e37ffb91e9d789790d42b1034488b831ea99255fefd02d",
-        "digest_sum": 4320
+        "digest_sum": 4320,
+        "tx_open_valid": false
       }
     },
     {
@@ -159,7 +160,7 @@
     {
       "name": "one_tx_height_1",
       "prev": "279e2909f813d62a88e863699908499dce61d09f115f972d60f6687557f817f7",
-      "time": 1700000001,
+      "time": 1700000004,
       "nonc": 99,
       "mine": "ee08efd5b812e2baae1ae0d5fc7ba4941debaa79fc946223045da761e96ec8f1",
       "tx_names": [
@@ -167,8 +168,8 @@
       ],
       "block_size": 1216,
       "pack": "8652ceb76b832b78e3a33adb7ffb86eebabb91acf0fb25aa162b4b9c88baff5e",
-      "head_core": "6ac557403718a51d7b2007522ca7e49ab538c6c155bfe8b1bee5bf428ff1fb4d",
-      "head_hash": "2bfe4560cc8ff710bf535b267108ec3ad8cc2fd269b9b920357522cac1ad2f22"
+      "head_core": "058bf75608f3b4b419314bd5ed3e90220d95c78bbc28ae354c7e2b1d459b13f5",
+      "head_hash": "4e1d5db19896e1f433864f6dcfd9165ea386f23e0c9412f4448485e5a26bf472"
     }
   ],
   "difficulty": {
@@ -179,6 +180,26 @@
         "level": 21,
         "height": 0,
         "prev_time": 1700000000,
+        "mant": 1024,
+        "expo": 11,
+        "work": "2097152"
+      },
+      {
+        "label": "trunc_pos_3s_still_x0",
+        "start": 1700000000,
+        "level": 21,
+        "height": 0,
+        "prev_time": 1700000003,
+        "mant": 1024,
+        "expo": 11,
+        "work": "2097152"
+      },
+      {
+        "label": "trunc_neg_3s_still_x0",
+        "start": 1700000000,
+        "level": 21,
+        "height": 0,
+        "prev_time": 1699999997,
         "mant": 1024,
         "expo": 11,
         "work": "2097152"
@@ -208,7 +229,7 @@
         "start": 1700000000,
         "level": 21,
         "height": 0,
-        "prev_time": 1700000001,
+        "prev_time": 1700000004,
         "mant": 2047,
         "expo": 10,
         "work": "2096128"
@@ -218,7 +239,7 @@
         "start": 1700000000,
         "level": 21,
         "height": 0,
-        "prev_time": 1700001024,
+        "prev_time": 1700004096,
         "mant": 1024,
         "expo": 10,
         "work": "1048576"
@@ -228,7 +249,7 @@
         "start": 1700000000,
         "level": 21,
         "height": 0,
-        "prev_time": 1700001025,
+        "prev_time": 1700004100,
         "mant": 2047,
         "expo": 9,
         "work": "1048064"
@@ -238,7 +259,7 @@
         "start": 1700000000,
         "level": 21,
         "height": 0,
-        "prev_time": 1700020480,
+        "prev_time": 1700081920,
         "mant": 1024,
         "expo": -9,
         "work": "2"
@@ -248,7 +269,7 @@
         "start": 1700000000,
         "level": 21,
         "height": 0,
-        "prev_time": 1700100000,
+        "prev_time": 1700400000,
         "mant": 1376,
         "expo": -87,
         "work": "1"
@@ -288,7 +309,7 @@
         "start": 1700000000,
         "level": 21,
         "height": 0,
-        "prev_time": 1700020480,
+        "prev_time": 1700081920,
         "hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
         "meets": true
       },
@@ -297,7 +318,7 @@
         "start": 1700000000,
         "level": 21,
         "height": 0,
-        "prev_time": 1700020480,
+        "prev_time": 1700081920,
         "hash": "0000000000000000000000000000000000000000000000000000000000000080",
         "meets": false
       },

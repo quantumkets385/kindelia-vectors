@@ -1,6 +1,8 @@
 use crate::sha3::{sha3_256, Hash};
 use crate::wots::{digest_sum, sign_make, SIGN_SUM};
 
+pub const BLOCK_TIME: i64 = 4;
+pub const BLOCK_WORK: u64 = 1 << 24;
 pub const KI: u64 = 1_000_000;
 pub const BASE_REWARD: u64 = 10 * KI;
 pub const HALVE_SHIFT: u32 = 26;
@@ -106,7 +108,8 @@ pub fn block_head(wire: &[u8]) -> (Hash, [u8; 112], Hash, Hash) {
 }
 
 pub fn diff_at(start: u64, level: u64, height: u64, prev_time: u64) -> Diff {
-    let x = (height as i64) - ((prev_time as i64) - (start as i64));
+    // signed division truncates toward zero, matching clang/block.c and bend/block.bend
+    let x = (height as i64) - ((prev_time as i64) - (start as i64)) / BLOCK_TIME;
     let q = x.div_euclid(1024);
     let r = x.rem_euclid(1024);
     Diff {

@@ -11,9 +11,7 @@ use crate::wire::{
     block_bytes, block_head, block_reward, diff_at, diff_meets, diff_work, tx_digest, tx_head,
     tx_sign, TxFields,
 };
-use crate::wots::{
-    digest_sum, sign_key, sign_make, sign_open, sign_part, wallet_secret, ZERO_HASH,
-};
+use crate::wots::{digest_sum, sign_key, sign_make, sign_open, sign_part, tx_open, wallet_secret};
 
 fn eq<T: PartialEq + std::fmt::Debug>(label: &str, got: T, want: T) -> Result<(), String> {
     if got != want {
@@ -134,11 +132,12 @@ fn verify_wots(node: &Value) -> Result<usize, String> {
     for bad in node.get("invalid_sums")?.as_arr()? {
         let bdig = hex_decode_32(bad.get("digest")?.as_str()?)?;
         let sum = bad.get("digest_sum")?.as_u64()? as u32;
+        let want_ok = bad.get("tx_open_valid")?.as_bool()?;
         eq(&format!("wots.bad[{}].sum", sum), digest_sum(&bdig), sum)?;
         eq(
-            &format!("wots.bad[{}].open", sum),
-            hex_encode(&sign_open(&sig, &bdig)).as_str(),
-            bad.get("opened_key")?.as_str()?,
+            &format!("wots.bad[{}].tx_open", sum),
+            tx_open(&sig, &bdig).is_some(),
+            want_ok,
         )?;
         n += 2;
     }
@@ -186,7 +185,11 @@ fn verify_txns(node: &Value) -> Result<(usize, BTreeMap<String, Vec<u8>>), Strin
             hex_encode(&sha3_256(&sig)).as_str(),
             t.get("sign_sha3")?.as_str()?,
         )?;
-        eq(&format!("tx[{}].open", name), sign_open(&sig, &dig), from)?;
+        eq(
+            &format!("tx[{}].open", name),
+            tx_open(&sig, &dig),
+            Some(from),
+        )?;
         eq(
             &format!("tx[{}].tx_hash", name),
             hex_encode(&sha3_256(&wire)).as_str(),
@@ -223,8 +226,8 @@ fn verify_txns(node: &Value) -> Result<(usize, BTreeMap<String, Vec<u8>>), Strin
             )?;
             eq(
                 &format!("tx[{}].cross.open", name),
-                sign_open(&sig, &other),
-                ZERO_HASH,
+                tx_open(&sig, &other).is_some(),
+                cn.get("tx_open_valid")?.as_bool()?,
             )?;
             n += 3;
         }
@@ -346,10 +349,10 @@ mod tests {
     use super::verify_suite;
 
     #[test]
-    fn verify_all_8ce22e7_vectors() {
+    fn verify_all_da39497_vectors() {
         let src = include_str!("../vectors.json");
         let (target, checks) = verify_suite(src).expect("vector suite failed");
-        assert_eq!(target, "kindelia/Kindelia@8ce22e7");
-        assert_eq!(checks, 92);
+        assert_eq!(target, "kindelia/Kindelia@da39497");
+        assert_eq!(checks, 98);
     }
 }
